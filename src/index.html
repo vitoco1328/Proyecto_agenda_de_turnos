@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal demostrativo de información y solicitud de horas médicas AgendaTurnos.">
+  <title>AgendaTurnos | Atención ambulatoria</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="AgendaTurnos, inicio">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Agenda<span class="brand-accent">Turnos</span></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#especialidades">Especialidades</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#solicitud">Solicitar hora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">CENTROS DE ATENCIÓN AMBULATORIA</p>
+          <h1>Tu atención de salud, <span>más cerca.</span></h1>
+          <p class="hero-copy">Revisa nuestras especialidades y horarios referenciales. Este portal es una demostración académica y no registra reservas reales.</p>
+          <a class="button button-primary" href="#horarios">Ver horarios disponibles</a>
+        </div>
+        <aside class="service-card" aria-label="Estado informativo del portal">
+          <div class="status-line"><span class="status-dot" aria-hidden="true"></span><strong>Portal de demostración</strong></div>
+          <p>La disponibilidad HTTP del servicio se comprueba mediante la ruta técnica de verificación.</p>
+          <a class="text-link" href="/verificacion.html">Consultar verificación del servicio →</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section container" id="especialidades">
+      <div class="section-heading">
+        <p class="eyebrow">ATENCIÓN DISPONIBLE</p>
+        <h2>Especialidades</h2>
+        <p>Oferta referencial para ilustrar la navegación del portal.</p>
+      </div>
+      <div class="specialty-grid">
+        <article class="specialty-card"><span class="specialty-icon" aria-hidden="true">♡</span><h3>Medicina general</h3><p>Evaluación inicial y orientación de salud.</p></article>
+        <article class="specialty-card"><span class="specialty-icon" aria-hidden="true">✚</span><h3>Cardiología</h3><p>Control y evaluación de salud cardiovascular.</p></article>
+        <article class="specialty-card"><span class="specialty-icon" aria-hidden="true">◉</span><h3>Dermatología</h3><p>Atención de condiciones de piel y anexos.</p></article>
+        <article class="specialty-card"><span class="specialty-icon" aria-hidden="true">⌂</span><h3>Pediatría</h3><p>Atención ambulatoria para niños y niñas.</p></article>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="horarios">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">AGENDA REFERENCIAL</p>
+          <h2>Horarios simulados</h2>
+          <p>Los horarios que aparecen a continuación son datos ficticios de demostración.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Especialidad</th><th>Día</th><th>Horario</th><th>Centro</th><th>Disponibilidad</th></tr></thead>
+            <tbody>
+              <tr><td>Medicina general</td><td>Lunes</td><td>09:00–12:00</td><td>Centro Norte</td><td><span class="availability">Referencial</span></td></tr>
+              <tr><td>Cardiología</td><td>Martes</td><td>10:00–13:00</td><td>Centro Oriente</td><td><span class="availability">Referencial</span></td></tr>
+              <tr><td>Dermatología</td><td>Miércoles</td><td>14:00–17:00</td><td>Centro Sur</td><td><span class="availability">Referencial</span></td></tr>
+              <tr><td>Pediatría</td><td>Jueves</td><td>08:30–11:30</td><td>Centro Norte</td><td><span class="availability">Referencial</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="solicitud">
+      <div class="request-panel">
+        <div>
+          <p class="eyebrow">SOLICITUD DE HORA</p>
+          <h2>Prepara tu solicitud</h2>
+          <p>El formulario se incluye solo para demostrar la interfaz. No envía información, no almacena datos y no genera una reserva.</p>
+        </div>
+        <form aria-label="Formulario demostrativo de solicitud de hora">
+          <label for="especialidad">Especialidad</label>
+          <select id="especialidad" name="especialidad"><option>Selecciona una especialidad</option><option>Medicina general</option><option>Cardiología</option><option>Dermatología</option><option>Pediatría</option></select>
+          <label for="fecha">Fecha preferida</label>
+          <input id="fecha" name="fecha" type="date">
+          <label for="correo">Correo de contacto (ejemplo)</label>
+          <input id="correo" name="correo" type="email" placeholder="nombre@ejemplo.cl" autocomplete="off">
+          <button class="button button-disabled" type="button" disabled>Solicitud deshabilitada en esta demostración</button>
+          <small>No ingreses datos personales reales. El formulario no está conectado a un sistema de reservas.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><span>© 2026 AgendaTurnos — Proyecto académico DevOps.</span><a href="/verificacion.html">Verificación del servicio</a></div>
+  </footer>
+</body>
+</html>

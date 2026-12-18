@@ -1,0 +1,146 @@
+name: AgendaTurnos - CI/CD
+
+# Disparadores:
+# - pull_request hacia main: valida los cambios antes de integrarlos.
+# - push hacia main: repite las validaciones y habilita el despliegue simulado.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Principio de mínimo privilegio: este flujo solo lee el repositorio.
+permissions:
+  contents: read
+
+# Evita consumir runners en ejecuciones antiguas de la misma referencia.
+concurrency:
+  group: agendaturnos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build - construcción de imagen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Obtiene el commit exacto asociado al evento que inició el workflow.
+      - name: Descargar código fuente
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Construye la imagen desde el Dockerfile del repositorio.
+      # --pull consulta una versión actualizada de la imagen base.
+      - name: Construir imagen Docker
+        run: docker build --pull --tag agendaturnos:${{ github.sha }} .
+
+      # Verifica que la imagen fue creada y registra su identificador.
+      - name: Inspeccionar imagen construida
+        run: docker image inspect agendaturnos:${{ github.sha }} --format '{{.Id}}'
+
+  test:
+    name: Test - pruebas de contenido y HTTP
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: build # No comienza si el job build falla o queda cancelado.
+    steps:
+      - name: Descargar código fuente
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Cada job usa un runner aislado; se reconstruye la imagen en este job.
+      - name: Construir imagen para pruebas
+        run: docker build --pull --tag agendaturnos:test .
+
+      # Inicia Nginx en el puerto 8080 del runner, enlazado al puerto 80 del contenedor.
+      - name: Iniciar contenedor de pruebas
+        run: docker run --detach --name agenda-turnos-test --publish 8080:80 agendaturnos:test
+
+      # Espera hasta 20 segundos por la respuesta HTTP para evitar una carrera de arranque.
+      - name: Esperar disponibilidad HTTP
+        shell: bash
+        run: |
+          ready=0
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8080/ > /tmp/agendaturnos-index.html; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          test "$ready" -eq 1
+
+      # Comprueba que el HTML principal contiene el nombre esperado del portal.
+      - name: Validar contenido de la página principal
+        run: grep -qi 'AgendaTurnos' /tmp/agendaturnos-index.html
+
+      # Comprueba la existencia del recurso técnico y un texto que identifica al servicio.
+      - name: Validar ruta verificacion.html
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:8080/verificacion.html > /tmp/agendaturnos-verificacion.html
+          grep -q 'Servicio AgendaTurnos disponible' /tmp/agendaturnos-verificacion.html
+
+      # Verifica también que el servidor no responda 200 ante una ruta que no existe.
+      - name: Validar respuesta 404 de ruta inexistente
+        run: |
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/ruta-inexistente)
+          test "$status" = "404"
+
+      # La limpieza debe ocurrir incluso si cualquiera de las pruebas anteriores falla.
+      - name: Limpiar contenedor de pruebas
+        if: always()
+        run: docker rm --force agenda-turnos-test || true
+
+  deploy:
+    name: Deploy - despliegue de desarrollo simulado
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [build, test] # Ambos jobs deben terminar correctamente.
+    # La condición excluye pull_request y cualquier rama distinta de main.
+    if: ${{ success() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    steps:
+      - name: Descargar código fuente
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Compose construye y levanta el mismo servicio definido para el entorno local.
+      - name: Levantar servicio con Docker Compose
+        run: docker compose up -d --build
+
+      # Registra estado y publicación de puertos del servicio.
+      - name: Comprobar estado del servicio
+        run: docker compose ps
+
+      # Espera a que el healthcheck definido en Dockerfile/compose indique healthy.
+      - name: Esperar estado saludable
+        shell: bash
+        run: |
+          healthy=0
+          for attempt in {1..20}; do
+            status=$(docker inspect --format='{{.State.Health.Status}}' agenda-turnos-web 2>/dev/null || true)
+            if [ "$status" = "healthy" ]; then
+              healthy=1
+              break
+            fi
+            sleep 2
+          done
+          test "$healthy" -eq 1
+
+      # La ruta técnica debe responder 2xx; curl --fail hace fallar el step ante HTTP 4xx/5xx.
+      - name: Verificar endpoint técnico
+        run: curl --fail --silent --show-error http://127.0.0.1:8080/verificacion.html
+
+      # Si hubo un error, conserva información útil en el log del job antes de limpiar.
+      - name: Mostrar diagnóstico ante fallo
+        if: failure()
+        run: |
+          docker compose ps || true
+          docker compose logs --no-color || true
+
+      # Este deploy no publica en cloud: el runner es efímero y se elimina el stack al finalizar.
+      - name: Detener y limpiar entorno simulado
+        if: always()
+        run: docker compose down --remove-orphans

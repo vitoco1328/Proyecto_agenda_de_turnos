@@ -1,0 +1,22 @@
+name: agendaturnos
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: agendaturnos:local
+    container_name: agenda-turnos-web
+    ports:
+      - "${APP_PORT:-8080}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/verificacion.html || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
