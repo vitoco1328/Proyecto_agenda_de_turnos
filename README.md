@@ -1,12 +1,12 @@
 # AgendaTurnos — Proyecto de portafolio CI/CD (IACC, Unidad 3)
 
-## 1. Propósito y alcance
+## Propósito y alcance
 
 AgendaTurnos es un portal web **estático** de información y solicitud demostrativa de horas médicas, publicado por Nginx dentro de un contenedor Docker. El objetivo del portafolio es demostrar un flujo CI/CD reproducible con GitHub Actions, controles automáticos, despliegue de desarrollo simulado y monitoreo básico del contenedor.
 
 **Alcance funcional:** portada informativa, especialidades, horarios ficticios, formulario deshabilitado y una ruta técnica `verificacion.html`. **No incluye** API, base de datos, autenticación, almacenamiento ni integración clínica. No se deben ingresar datos personales reales. El despliegue de GitHub Actions ocurre dentro de un runner efímero y no publica el sitio en infraestructura externa.
 
-## 2. Estructura del repositorio
+##  Estructura del repositorio
 
 ```text
 AgendaTurnos/
@@ -28,7 +28,7 @@ AgendaTurnos/
 └── README.md
 ```
 
-## 3. Requisitos del entorno
+## Requisitos del entorno
 
 - Docker Desktop instalado y ejecutándose.
 - Docker Compose v2 disponible mediante `docker compose`.
@@ -44,7 +44,7 @@ docker compose version
 git --version
 ```
 
-## 4. Ejecución local reproducible
+##  Ejecución local reproducible
 
 Desde PowerShell, cambia al directorio raíz `AgendaTurnos`:
 
@@ -87,7 +87,7 @@ Cada respuesta está separada y corresponde a un indicador de evaluación. Se re
 | 5 | ¿El servicio se comporta de forma estable? | Pruebas HTTP 200/200/404 y análisis de registros. |
 | 6 | ¿Qué mejoras se justifican con la evidencia? | Plan priorizado con evidencia, acción, beneficio y verificación. |
 
-## Respuesta 1. Diseño del pipeline CI/CD
+##  Diseño del pipeline CI/CD
 
 El workflow `.github/workflows/ci-cd.yml` se activa por `pull_request` dirigido a `main` y por `push` a `main`. Está separado en tres jobs:
 
@@ -99,11 +99,10 @@ Los jobs usan runners aislados. Por esa razón `test` vuelve a construir la imag
 
 **Condiciones que bloquean el avance:** un error de build impide ejecutar test por `needs`; un error de test impide deploy; y aun con build/test correctos, deploy se omite cuando el evento es un pull request o el push no corresponde a `main`.
 
-## Respuesta 2. Implementación y despliegue controlado
 
-### 6.1 Crear el repositorio
+### Crear el repositorio
 
-Crea en GitHub un repositorio público llamado `AgendaTurnos`. Si vas a subir esta carpeta ya preparada, no agregues automáticamente otro README ni otros archivos iniciales.
+Crea en GitHub un repositorio público llamado `Proyecto_agenda_de_turnos`. Si vas a subir esta carpeta ya preparada, no agregues automáticamente otro README ni otros archivos iniciales.
 
 ```powershell
 git init
@@ -116,25 +115,23 @@ git push -u origin main
 
 Reemplaza `USUARIO` por el usuario real de GitHub. Nunca incluyas tokens, claves o contraseñas en el repositorio ni en el README.
 
-### 6.2 Evidencia del Pull Request
+### Evidencia del Pull Request
 
 ```powershell
-git checkout -b feature/validacion-portal
-# Realiza un cambio válido pequeño en src/ o README.md.
+
 git add .
 git commit -m "docs: amplía documentación de AgendaTurnos"
-git push -u origin feature/validacion-portal
+git push -u origin feature/agenda-turnos
 ```
 
-En GitHub, crea un Pull Request desde `feature/validacion-portal` hacia `main`. En **Actions**, abre la ejecución asociada al PR. El resultado esperado es `build` exitoso, `test` exitoso y `deploy` omitido por condición. Captura el resumen y los steps expandidos.
+En GitHub, crea un Pull Request desde `feature/agenda-turnos` hacia `main`. En **Actions**, abre la ejecución asociada al PR. El resultado esperado es `build` exitoso, `test` exitoso y `deploy` omitido por condición. Captura el resumen y los steps expandidos.
 
-### 6.3 Evidencia del push a main
+### Evidencia del push a main
 
 Fusiona el Pull Request. La actualización de `main` debe activar el evento `push`. En **Actions**, comprueba que `build`, `test` y `deploy` finalicen exitosamente. En deploy deben aparecer Compose, estado/healthcheck, consulta del endpoint y limpieza. Captura el resumen y el detalle de cada job.
 
 **Importante:** el repositorio y las ejecuciones de Actions deben crearse en tu cuenta. Este paquete no puede afirmar que ya existen resultados remotos. Guarda los enlaces o identificadores reales de las ejecuciones en el informe.
 
-## Respuesta 3. Análisis de logs y métricas del contenedor
 
 Con el servicio activo, ejecuta:
 
@@ -150,7 +147,7 @@ docker stats --no-stream agenda-turnos-web
 
 `docker stats --no-stream` es una fotografía del instante de consulta, no un historial. Para comparar tiempos se deben ejecutar lecturas separadas y conservar hora y contexto.
 
-## Respuesta 4. Determinación del desempeño mediante docker stats
+## Determinación del desempeño mediante docker stats
 
 Inicia o reconstruye el servicio y, de inmediato, ejecuta:
 
@@ -169,7 +166,7 @@ Cada lectura se obtiene con `docker stats --no-stream --format '{{json .}}'` y s
 
 Para interpretar las diferencias, compara M1/M2/M3. Un aumento puntual inmediatamente después de solicitudes no acredita por sí solo degradación. Busca CPU persistentemente alta, memoria que aumenta sin estabilizarse o cambios anómalos acompañados de errores o lentitud. Tres puntos son insuficientes para establecer una línea base definitiva.
 
-## Respuesta 5. Examen de la estabilidad operativa mediante logs
+## Examen de la estabilidad operativa mediante logs
 
 Ejecuta:
 
@@ -187,7 +184,7 @@ Diferencia tres niveles en el informe:
 
 Un 404 provocado deliberadamente es una respuesta esperada. En cambio, 5xx repetidos, reinicios, fallos del healthcheck, ausencia de respuestas o errores de configuración requieren investigación. Un 404 no debe etiquetarse como indisponibilidad si corresponde a la prueba negativa.
 
-## Respuesta 6. Propuesta de mejoras basada en el monitoreo
+##  Propuesta de mejoras basada en el monitoreo
 
 El informe incluye mejoras sobre: (1) gates de CI/CD y protección de `main`; (2) verificación de salud y procedimiento de recuperación; (3) gestión, conservación y revisión de logs; y (4) línea base y alertas de recursos. Cada propuesta debe relacionarse con una evidencia obtenida en las actividades 3–5, especificar el cambio, el beneficio esperado y una prueba posterior.
 
@@ -204,11 +201,3 @@ docker compose down
 ```
 
 No subas `.env`, tokens, contraseñas, datos personales o datos clínicos. `.env.example` contiene solamente valores de ejemplo no sensibles. La aplicación no almacena solicitudes. Para evitar confusión, no presentes el formulario como funcional ni los horarios como disponibilidad médica real.
-
-## Referencias técnicas
-
-- Docker. (s. f.). *docker container logs*. Docker Docs. https://docs.docker.com/reference/cli/docker/container/logs/
-- Docker. (s. f.). *docker container stats*. Docker Docs. https://docs.docker.com/reference/cli/docker/container/stats/
-- Docker. (s. f.). *docker compose ps*. Docker Docs. https://docs.docker.com/reference/cli/docker/compose/ps/
-- Docker. (s. f.). *docker compose up*. Docker Docs. https://docs.docker.com/reference/cli/docker/compose/up/
-- GitHub. (s. f.). *Workflow syntax for GitHub Actions*. GitHub Docs. https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
