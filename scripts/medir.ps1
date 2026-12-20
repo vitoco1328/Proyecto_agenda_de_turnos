@@ -1,4 +1,4 @@
-# Actividad 4: captura tres lecturas puntuales de docker stats y exporta un CSV.
+﻿
 # Ejecutar desde la raíz del proyecto, inmediatamente después de docker compose up -d --build.
 $ErrorActionPreference = 'Stop'
 $Container = 'agenda-turnos-web'

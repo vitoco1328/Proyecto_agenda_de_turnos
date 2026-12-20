@@ -1,0 +1,4 @@
+﻿"Medicion","FechaHora","Contenedor","CPU","Memoria_Uso_Limite","Memoria_Porcentaje","Red_IO","Bloque_IO","PIDs"
+"M1 - Recién iniciado","2026-12-19 23:42:18 -03:00","agenda-turnos-web","0.00%","14.61MiB / 7.574GiB","0.19%","7.85kB / 123kB","8.19kB / 8.19kB","17"
+"M2 - Después de 20 solicitudes","2026-12-19 23:42:20 -03:00","agenda-turnos-web","0.00%","14.45MiB / 7.574GiB","0.19%","13.4kB / 245kB","8.19kB / 8.19kB","17"
+"M3 - Después de 60 segundos sin solicitudes","2026-12-19 23:43:21 -03:00","agenda-turnos-web","0.00%","15.36MiB / 7.574GiB","0.20%","13.8kB / 246kB","8.19kB / 8.19kB","17"

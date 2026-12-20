@@ -1,0 +1,99 @@
+﻿2026-12-20T02:40:05.261904219Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+2026-12-20T02:40:05.262029337Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+2026-12-20T02:40:05.266090576Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+2026-12-20T02:40:05.280571581Z 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+2026-12-20T02:40:05.310642882Z 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+2026-12-20T02:40:05.310850380Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+2026-12-20T02:40:05.311006655Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+2026-12-20T02:40:05.315945878Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+2026-12-20T02:40:05.317904333Z /docker-entrypoint.sh: Configuration complete; ready for start up
+2026-12-20T02:40:05.331629906Z 2026/12/20 02:40:05 [notice] 1#1: using the "epoll" event method
+2026-12-20T02:40:05.331652098Z 2026/12/20 02:40:05 [notice] 1#1: nginx/1.30.9
+2026-12-20T02:40:05.331654077Z 2026/12/20 02:40:05 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+2026-12-20T02:40:05.331655453Z 2026/12/20 02:40:05 [notice] 1#1: OS: Linux 6.18.58.1-microsoft-standard-WSL2
+2026-12-20T02:40:05.331656654Z 2026/12/20 02:40:05 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+2026-12-20T02:40:05.332397664Z 2026/12/20 02:40:05 [notice] 1#1: start worker processes
+2026-12-20T02:40:05.333074439Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 29
+2026-12-20T02:40:05.333723281Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 30
+2026-12-20T02:40:05.334303263Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 31
+2026-12-20T02:40:05.335002264Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 32
+2026-12-20T02:40:05.335542794Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 33
+2026-12-20T02:40:05.336707252Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 34
+2026-12-20T02:40:05.337696800Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 35
+2026-12-20T02:40:05.339307651Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 36
+2026-12-20T02:40:05.340178016Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 37
+2026-12-20T02:40:05.340739688Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 38
+2026-12-20T02:40:05.341149116Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 39
+2026-12-20T02:40:05.341897951Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 40
+2026-12-20T02:40:05.343046182Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 41
+2026-12-20T02:40:05.344218694Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 42
+2026-12-20T02:40:05.345383937Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 43
+2026-12-20T02:40:05.346356068Z 2026/12/20 02:40:05 [notice] 1#1: start worker process 44
+2026-12-20T02:40:10.062545480Z 127.0.0.1 - - [20/Dec/2026:02:40:10 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:40:18.904104216Z 172.18.0.1 - - [20/Dec/2026:02:40:18 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:18.935035423Z 172.18.0.1 - - [20/Dec/2026:02:40:18 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:18.956789815Z 172.18.0.1 - - [20/Dec/2026:02:40:18 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:18.982246200Z 172.18.0.1 - - [20/Dec/2026:02:40:18 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.006619341Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.031048571Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.058111616Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.082561362Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.114365313Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.144313281Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.173193431Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.203167689Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.229898736Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.256011177Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.282875295Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.310070492Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.336734014Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.376863846Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.402836548Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:19.428384558Z 172.18.0.1 - - [20/Dec/2026:02:40:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:40:25.127239452Z 127.0.0.1 - - [20/Dec/2026:02:40:25 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:40:40.203384794Z 127.0.0.1 - - [20/Dec/2026:02:40:40 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:40:55.252547880Z 127.0.0.1 - - [20/Dec/2026:02:40:55 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:41:10.307925420Z 127.0.0.1 - - [20/Dec/2026:02:41:10 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:41:25.362364912Z 127.0.0.1 - - [20/Dec/2026:02:41:25 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:41:40.425763917Z 127.0.0.1 - - [20/Dec/2026:02:41:40 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:41:55.477909131Z 127.0.0.1 - - [20/Dec/2026:02:41:55 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:42:10.535137183Z 127.0.0.1 - - [20/Dec/2026:02:42:10 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:42:19.724029701Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:19.755589822Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:19.770096779Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:19.789860904Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:19.808554295Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:19.831390545Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:19.854186643Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:19.876616659Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:19.900234587Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:19.923138806Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:19.947279805Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:19.973191122Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:19.996344508Z 172.18.0.1 - - [20/Dec/2026:02:42:19 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:20.019846675Z 172.18.0.1 - - [20/Dec/2026:02:42:20 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:20.044494182Z 172.18.0.1 - - [20/Dec/2026:02:42:20 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:20.067479756Z 172.18.0.1 - - [20/Dec/2026:02:42:20 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:20.090248544Z 172.18.0.1 - - [20/Dec/2026:02:42:20 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:20.129507377Z 172.18.0.1 - - [20/Dec/2026:02:42:20 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:20.154327751Z 172.18.0.1 - - [20/Dec/2026:02:42:20 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:20.178967753Z 172.18.0.1 - - [20/Dec/2026:02:42:20 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:42:25.595751755Z 127.0.0.1 - - [20/Dec/2026:02:42:25 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:42:40.666885624Z 127.0.0.1 - - [20/Dec/2026:02:42:40 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:42:55.760495693Z 127.0.0.1 - - [20/Dec/2026:02:42:55 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:43:10.826282497Z 127.0.0.1 - - [20/Dec/2026:02:43:10 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:43:25.880944744Z 127.0.0.1 - - [20/Dec/2026:02:43:25 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:43:40.926102500Z 127.0.0.1 - - [20/Dec/2026:02:43:40 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:43:55.980558827Z 127.0.0.1 - - [20/Dec/2026:02:43:55 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:44:11.057742524Z 127.0.0.1 - - [20/Dec/2026:02:44:11 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:44:18.278820254Z 172.18.0.1 - - [20/Dec/2026:02:44:18 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:44:18.311470647Z 172.18.0.1 - - [20/Dec/2026:02:44:18 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:44:18.328785937Z 172.18.0.1 - - [20/Dec/2026:02:44:18 +0000] "GET /ruta-inexistente HTTP/1.1" 404 146 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:44:26.111641311Z 127.0.0.1 - - [20/Dec/2026:02:44:26 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:44:36.031198681Z 172.18.0.1 - - [20/Dec/2026:02:44:36 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:44:36.082179851Z 172.18.0.1 - - [20/Dec/2026:02:44:36 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:44:36.101736904Z 172.18.0.1 - - [20/Dec/2026:02:44:36 +0000] "GET /ruta-inexistente HTTP/1.1" 404 146 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:44:41.175744294Z 127.0.0.1 - - [20/Dec/2026:02:44:41 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Wget"
+2026-12-20T02:44:50.340514400Z 172.18.0.1 - - [20/Dec/2026:02:44:50 +0000] "GET / HTTP/1.1" 200 5742 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:44:50.388648920Z 172.18.0.1 - - [20/Dec/2026:02:44:50 +0000] "GET /verificacion.html HTTP/1.1" 200 865 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"
+2026-12-20T02:44:50.405864937Z 172.18.0.1 - - [20/Dec/2026:02:44:50 +0000] "GET /ruta-inexistente HTTP/1.1" 404 146 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-CL) WindowsPowerShell/5.1.26100.10248"

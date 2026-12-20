@@ -1,4 +1,4 @@
-# Actividad 5: genera tres accesos controlados y conserva una copia de los logs.
+﻿
 # Ejecutar desde la raíz del proyecto con agenda-turnos-web en estado activo.
 $ErrorActionPreference = 'Stop'
 $BaseUrl = 'http://localhost:8080'
@@ -35,8 +35,11 @@ Test-Route '/verificacion.html' 200
 Test-Route '/ruta-inexistente' 404
 
 Write-Host "`n--- Logs recientes del contenedor $Container ---" -ForegroundColor Cyan
-docker logs --since 10m --timestamps $Container 2>&1 | Tee-Object -FilePath $LogPath
-if ($LASTEXITCODE -ne 0) {
+$logLines = @(& cmd.exe /d /c "docker logs --since 10m --timestamps $Container 2>&1")
+$dockerExitCode = $LASTEXITCODE
+$logLines | ForEach-Object { Write-Output $_ }
+$logLines | Set-Content -LiteralPath $LogPath -Encoding UTF8
+if ($dockerExitCode -ne 0) {
     throw 'No fue posible leer los logs del contenedor.'
 }
 Write-Host "`nCopia de logs guardada en: $LogPath" -ForegroundColor Green

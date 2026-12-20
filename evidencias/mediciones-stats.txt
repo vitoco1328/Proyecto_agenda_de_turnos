@@ -1,0 +1,21 @@
+
+================================
+M1 - Inicio del servicio - 2026-12-19 21:17:52
+================================
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
+5dd76ec81202   agenda-turnos-web   0.00%     15.94MiB / 7.574GiB   0.21%     37.5kB / 445kB   4.59MB / 4.1kB   17
+
+
+================================
+M2 - Después de 20 solicitudes - 2026-12-19 21:17:53
+================================
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
+5dd76ec81202   agenda-turnos-web   0.00%     15.94MiB / 7.574GiB   0.21%     42.9kB / 567kB   4.59MB / 4.1kB   17
+
+
+================================
+M3 - Después de 60 segundos - 2026-12-19 21:18:55
+================================
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
+5dd76ec81202   agenda-turnos-web   0.00%     15.89MiB / 7.574GiB   0.20%     43.2kB / 567kB   4.59MB / 4.1kB   17
+
